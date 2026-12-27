@@ -183,10 +183,11 @@ void fetchWeather() {
   City &c = cities[currentCityIdx];
 
   HTTPClient http;
-  String url = "http://open-meteo.com" + String(c.lat, 4) +
-               "&longitude=" + String(c.lon, 4) +
-               "&current=temperature_2m,weather_code&timezone=auto";
-  http.begin(url);
+  String host = "open-meteo.com";
+  String path = "/v1/forecast?latitude=" + String(c.lat, 4) +
+                "&longitude=" + String(c.lon, 4) +
+                "&current=temperature_2m,weather_code&timezone=auto";
+  http.begin(host, 80, path);
   int httpCode = http.GET();
   if (httpCode == 200) {
     JsonDocument doc;
@@ -208,8 +209,9 @@ bool addCityByName(String cityName) {
   encoded.replace(" ", "%20");
 
   HTTPClient http;
-  String url = "http://open-meteo.com" + encoded + "&count=1&language=en&format=json";
-  http.begin(url);
+  String host = "open-meteo.com";
+  String path = "/v1/search?name=" + encoded + "&count=1&language=en&format=json";
+  http.begin(host, 80, path);
   int code = http.GET();
   bool success = false;
 
